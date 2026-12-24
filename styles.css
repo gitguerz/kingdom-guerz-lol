@@ -176,3 +176,59 @@ h1, h2 { font-weight: 700; letter-spacing: 0.01em; } /* Cinzel in bold, like car
   .hero-shade { background: linear-gradient(0deg, rgba(15, 22, 48, 0.97) 0%, rgba(15, 22, 48, 0.78) 55%, rgba(15, 22, 48, 0.25) 100%); } /* stronger bottom-up shade on phones */
   .hero-img { object-position: 50% 50%; } /* keep the fresh fade centered on phones */
 }
+
+/* ===== Kingdom's own look: the king of a deck of cards ===== */
+.kingdom { --ivory: #FAF6EC; --card-red: #B3202A; --card-black: #151314; --crown: #C9A23A; --face: 'Bodoni Moda', Georgia, serif; background: var(--ivory); } /* card stock, red and black ink, crown gold */
+.kingdom h1, .kingdom h2, .kingdom .logo { font-family: var(--face); font-weight: 700; letter-spacing: -0.01em; } /* sharp Bodoni, like the print on a fine deck */
+.kingdom .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); } /* big headline */
+.kingdom h2 { color: var(--card-black); } /* black headings on ivory */
+.kingdom .visit h2 { color: #fff; } /* white on the dark visit band */
+.kingdom .hero-shade { background: linear-gradient(90deg, rgba(21, 19, 20, 0.92) 0%, rgba(21, 19, 20, 0.55) 45%, rgba(21, 19, 20, 0.05) 75%), linear-gradient(0deg, rgba(21, 19, 20, 0.95) 0%, rgba(21, 19, 20, 0) 55%); } /* black shade, not navy */
+.kingdom .site-header, .kingdom .visit { background-color: var(--card-black); } /* black header and visit band */
+.kingdom .flag-stripe { height: 10px; background: repeating-linear-gradient(90deg, var(--card-red) 0 10px, var(--ivory) 10px 14px, var(--card-black) 14px 24px, var(--ivory) 24px 28px); } /* red and black, like the edge of a card's back */
+.kingdom .eyebrow, .kingdom .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--card-red); } /* plain red labels */
+.kingdom .eyebrow-light { color: var(--crown); } /* gold labels on dark */
+.kingdom .logo span { color: var(--crown); } /* gold line under the name */
+
+/* The service menu is printed on one big playing card */
+.kingdom .prices { background-color: #2A1416; } /* deep card-table red-brown */
+.kingdom .prices-text { position: relative; background: var(--ivory); color: var(--card-black); border-radius: 22px; padding: 56px 44px; box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px var(--crown), 0 30px 60px rgba(0, 0, 0, 0.45); } /* the card, with a thin gold inner border */
+.kingdom .prices-text::before, .kingdom .prices-text::after { content: "K\A\2655"; white-space: pre; position: absolute; font-family: var(--face); font-weight: 700; font-size: 1.5rem; line-height: 1; text-align: center; color: var(--card-red); } /* corner index: K with a crown under it */
+.kingdom .prices-text::before { top: 18px; left: 18px; } /* top-left corner */
+.kingdom .prices-text::after { bottom: 18px; right: 18px; transform: rotate(180deg); } /* bottom-right corner, upside down like a real card */
+.kingdom .prices h2 { color: var(--card-black); } /* black heading on the card */
+.kingdom .prices .eyebrow-light { color: var(--card-red); } /* red label on the card */
+.kingdom .price-list li { border-bottom: 1px solid rgba(21, 19, 20, 0.15); } /* thin rules between services */
+.kingdom .price-list .name { font-family: var(--face); font-size: 1.25rem; } /* service names in Bodoni */
+.kingdom .price-list .cost { font-family: var(--face); font-weight: 700; font-size: 1.5rem; color: var(--card-red); } /* red prices */
+.kingdom .svc-desc, .kingdom .prices .price-note { color: #4E4446; } /* readable dark text on the card */
+.kingdom .prices .price-note a { color: var(--card-red); } /* red Booksy link */
+.kingdom .cut-img { border-radius: 22px; box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px var(--crown), 0 30px 60px rgba(0, 0, 0, 0.45); transform: rotate(3deg); } /* the photo is a second card, dealt at an angle */
+
+/* Clean panels, red buttons */
+.kingdom .service-card, .kingdom .fact, .kingdom .steps li, .kingdom .review { border: 0; box-shadow: none; border-radius: 12px; } /* plain panels */
+.kingdom .service-card { background: #fff; border-top: 5px solid var(--card-black); } /* black edge */
+.kingdom .service-card:nth-child(even) { border-top-color: var(--card-red); } /* every other one red, like suits */
+.kingdom .service-card:hover { transform: none; } /* no hover lift */
+.kingdom .btn-primary { background: var(--card-red); box-shadow: none; } /* red button */
+.kingdom .btn-primary:hover { background: #8E1820; } /* darker on hover */
+.kingdom .site-header .btn-primary { background: var(--crown); color: var(--card-black); } /* gold header button */
+.kingdom .steps li::before { background: var(--card-black); } /* black number disc */
+.kingdom .review::before { color: var(--crown); } /* gold stars */
+.kingdom .text-link { color: var(--card-red); } /* red links */
+.kingdom .phone { color: var(--crown); } /* gold phone number on dark */
+.kingdom .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.kingdom .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .kingdom .action-bar { display: grid; grid-template-columns: 1.2fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; border-top: 3px solid var(--crown); } /* three buttons with a gold edge */
+  .kingdom .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--card-black); } /* black Call and Directions */
+  .kingdom .action-bar .action-main { background: var(--card-red); } /* red Book button */
+  .kingdom { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .kingdom .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .kingdom .prices-text { padding: 76px 22px 64px; } /* tighter card on phones, with room for the corner marks */
+  .kingdom .cut-img { transform: none; } /* straight photo on small screens */
+}
+.kingdom .price-list .plus { font-family: var(--body); font-weight: 700; font-size: 1.1rem; margin-left: 2px; } /* the plus sign in the plain font, since the display font draws it too thin */
